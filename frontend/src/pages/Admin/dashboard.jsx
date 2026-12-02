@@ -16,7 +16,7 @@ function Adashboard() {
                         console.log("Failed to fetch");
                     }
                 }catch(error){
-                    console.error(response.data.data)
+                    console.error(error.response.data)
                 }
             }
             getdata()

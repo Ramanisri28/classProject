@@ -1,14 +1,18 @@
 const User = require("../models/user")
 const bcrypt = require("bcrypt")
+const jwt = require("jsonwebtoken")
+const dotenv = require("dotenv")
+dotenv.config()
+
 
 const loginUser = async(req,res)=>{
     try{
         const {email, password} = req.body;
         const user = await User.findOne({email});
-        if(!email){
+        if(!user){
             return res.status(400).json({
                 success:false,
-                message:"No email Exsit"
+                message:"No user found"
             })
         }
 
@@ -21,21 +25,36 @@ const loginUser = async(req,res)=>{
             })
         }
 
+         const token = jwt.sign ({
+            id: user._id,
+            role: "user"
+         }, 
+            process.env.JWT_SECRET,{
+            expiresIn: "1d"
+         })
+         console.log(token)
+
         res.status(200).json({
             success:true,
             message:"Login Successfull",
-            user:({
+            token:token,
+            user:{
                 id:user._id,
                 name:user.name,
                 email:user.email,
-                password:user.password,
                 age:user.age
-            })
+            }
+
         })
 
     }catch(error){
-        console.log(Response.data.user)
-    }
+    console.log(error);
+
+    res.status(500).json({
+        success:false,
+        message:"Login failed"
+    });
+}
 }
 const registerUser = async(req, res) =>{
     try{
@@ -74,7 +93,7 @@ const registerUser = async(req, res) =>{
 
     }catch(error){
 
-        if(error.message === validationError){
+        if(error.message === "validationError"){
             res.status(409).json({
             success: false,
             message: error.message
@@ -91,7 +110,7 @@ const registerUser = async(req, res) =>{
         res.status(500).json({
             success: false,
             message: "Registraiton failed",
-            data: error
+            data: error.message
         })
     }
 }
