@@ -1,32 +1,25 @@
-import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
-import API from "../components/api";
 
-function Dashboard(){
-    const location=useLocation();
-    const [userdata, setUserdata]=useState("");
-    function displaydata(){
-      setUserdata(location.state);
-      console.log(userdata)
-    }
-    
-    useEffect(()=>{
+import { useState } from "react";
+import { useLocation } from "react-router-dom";
+
+function Dashboard() {
+
+    const location = useLocation();
+
+    const [userdata, setUserdata] = useState("");
+
+    function displaydata() {
         setUserdata(location.state);
-    },[])
-    const checkendpoint = async() => {
-        const response=await API.get("/api/get")
-        console.log(response.data)
+        console.log(location.state);
     }
 
     return (
         <>
-            <button onClick={displaydata}>Submit</button>
-            <div>{userdata.username}</div>
-            <br></br>
-            <div>{userdata.password}</div>
-            <button onClick={checkendpoint}>Click Me</button>
+            <h1>User Dashboard</h1>
+
+           
         </>
-        
     );
 }
-export default Dashboard
+
+export default Dashboard;

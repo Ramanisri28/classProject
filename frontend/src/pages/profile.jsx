@@ -1,48 +1,48 @@
 
-import React, { useEffect, useState } from "react";
-import API from "../api";
+import React, { useState, useEffect } from "react";
+import API from "../components/api";
+import { jwtDecode } from "jwt-decode";
 
 function Profile() {
+    const [user, setUser] = useState({});
 
-    const [user, setUser] = useState();
-    const [loading, setLoading] = useState(true);
+    const fetchUser = async () => {
+        try {
+            const token = localStorage.getItem("token");
+
+            const decoded = jwtDecode(token);
+
+            const res = await API.get("/api/users/getuserbyId", {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            });
+
+            if (res.data.success) {
+                const loggedUser = res.data.data.find(
+                    (item) => item._id === decoded.id
+                );
+
+                setUser(loggedUser || {});
+            }
+
+        } catch (error) {
+            console.log(error);
+        }
+    };
 
     useEffect(() => {
-        const getProfile = async () => {
-            try {
-                const token = localStorage.getItem("token");
-
-                const response = await API.get("/api/users/getuserbyId", {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                });
-
-                setUser(response.data.data);
-
-            } catch(error) {
-                console.log(error);
-            }
-        };
-
-        getProfile();
+        fetchUser();
     }, []);
-
-    if(loading) {
-        return <p>Loading profile...</p>;
-    }
-
-    if(!user) {
-        return <p>Unable to fetch profile details.</p>;
-    }
 
     return (
         <div>
-            <h2>User Profile</h2>
+            <h1>My Profile</h1>
 
-            <p>Name: {user.name}</p>
-            <p>Email: {user.email}</p>
-            <p>Age: {user.age}</p>
+            <div>Name: {user.name}</div>
+            <div>Email: {user.email}</div>
+            <div>Age: {user.age}</div>
+            <div>Role: {user.role}</div>
         </div>
     );
 }

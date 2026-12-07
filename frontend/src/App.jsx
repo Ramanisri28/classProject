@@ -8,11 +8,11 @@ import Dashboard from './pages/dashboard';
 import Calender  from "./pages/calender";
 import Settings from "./pages/settings";
 import Register from "./pages/register";
-import UserDetails from "./pages/Admin/userDetails";
 import Admin from "./pages/Admin/adminlayout";
 import ADashboard from "./pages/Admin/dashboard";
 import AUserDetails from "./pages/Admin/userDetails";
 import ASettings from "./pages/Admin/settings";
+import Profile from "./pages/profile";
 
 
 function App() {
@@ -34,6 +34,7 @@ function App() {
           <Route path="settings" element={<ASettings/>}/>
 
         </Route>
+        <Route path="/profile" element={<Profile/>}/>
       </Routes>
     </BrowserRouter>
   );
