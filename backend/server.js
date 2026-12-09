@@ -20,7 +20,8 @@ const app = express()
 
 const allowedorigins = [
     "http://localhost:5173",
-    "https://class-project-black-rho.vercel.app" ]
+    "https://class-project-n4uh2hz4o-ramani6.vercel.app" ]
+    
 
 const corsOptions = {
     origin: function(origin, callback){
